@@ -34,60 +34,60 @@ CLASS_INFO = {
     "악마사냥꾼": "분노와 자유를 좋아하고, 빠르고 날렵하게 공격하는 성향입니다.",
 }
 
-# 3. 성향 질문 (선택지마다 어울리는 직업 목록)
+# 3. 일상적인 질문 (선택지마다 어울리는 직업 목록)
 QUESTIONS = [
     {
-        "q": "어떤 방식으로 싸우고 싶나요?",
+        "q": "주말에 주로 어떻게 시간을 보내나요?",
         "options": [
-            ("앞장서서 정면으로 돌격한다", ["전사", "성기사"]),
-            ("뒤에서 조용히 노린다", ["도적", "사냥꾼"]),
-            ("연구한 주문으로 판을 바꾼다", ["마법사", "흑마법사"]),
-            ("자연과 원소의 힘을 빌린다", ["드루이드", "주술사"]),
+            ("친구들과 몸을 쓰는 활동을 한다 (운동, 등산 등)", ["전사", "악마사냥꾼"]),
+            ("혼자 조용히 취미를 즐긴다 (그림, 독서 등)", ["마법사", "사냥꾼"]),
+            ("자연 속에서 산책하거나 캠핑을 간다", ["드루이드", "사냥꾼"]),
+            ("사람들을 챙기며 모임이나 봉사에 참여한다", ["사제", "성기사"]),
         ],
     },
     {
-        "q": "위기 상황에서 나는?",
+        "q": "친구가 곤란해하고 있다면 나는?",
         "options": [
-            ("버티면서 동료를 지킨다", ["성기사", "사제"]),
-            ("한 방을 노리고 뒤집는다", ["도적", "악마사냥꾼"]),
-            ("대가를 치르더라도 이기고 본다", ["흑마법사", "죽음의 기사"]),
-            ("상황을 보고 유연하게 바꾼다", ["드루이드", "주술사"]),
+            ("앞에 나서서 바로 해결해 준다", ["성기사", "전사"]),
+            ("말없이 조용히 옆에서 도와준다", ["도적", "사제"]),
+            ("머리를 굴려 방법을 찾아 준다", ["마법사", "흑마법사"]),
+            ("분위기를 보고 같이 뭘 할지 정한다", ["드루이드", "주술사"]),
         ],
     },
     {
-        "q": "선호하는 전투 스타일은?",
+        "q": "일을 할 때 선호하는 방식은?",
         "options": [
-            ("빠르고 공격적으로 몰아친다", ["악마사냥꾼", "전사"]),
-            ("꾸준히 쌓아 나중에 터뜨린다", ["마법사", "사제"]),
-            ("상대의 카드를 하나씩 제거한다", ["사냥꾼", "도적"]),
-            ("소환물과 하수인을 활용한다", ["드루이드", "주술사"]),
+            ("빠르게 여러 가지를 동시에 처리한다", ["악마사냥꾼", "전사"]),
+            ("차근차근 계획을 세워서 진행한다", ["마법사", "사제"]),
+            ("중요한 것만 골라서 정확하게 한다", ["사냥꾼", "도적"]),
+            ("그때그때 흐름을 보고 유연하게 바꾼다", ["드루이드", "주술사"]),
         ],
     },
     {
-        "q": "사람들과의 관계에서 나는?",
+        "q": "사람들과 어울릴 때 나는?",
         "options": [
-            ("믿음직한 리더 역할을 맡는다", ["성기사", "전사"]),
-            ("따뜻하게 돌봐 주는 편이다", ["사제", "드루이드"]),
-            ("혼자서도 잘하는 편이다", ["도적", "악마사냥꾼"]),
-            ("신비롭고 거리감이 있는 편이다", ["마법사", "흑마법사"]),
+            ("분위기를 이끄는 편이다", ["성기사", "전사"]),
+            ("상대방을 잘 챙기는 편이다", ["사제", "드루이드"]),
+            ("혼자 있는 시간도 중요하게 생각한다", ["도적", "악마사냥꾼"]),
+            ("가까운 사람과 깊게 어울리는 편이다", ["죽음의 기사", "흑마법사"]),
         ],
     },
     {
-        "q": "나를 움직이는 힘의 원천은?",
+        "q": "나를 움직이는 가장 큰 힘은 무엇인가요?",
         "options": [
-            ("신념과 빛", ["성기사", "사제"]),
-            ("자연과 원소", ["드루이드", "주술사"]),
-            ("집념과 죽음", ["죽음의 기사", "흑마법사"]),
-            ("기술과 지식", ["마법사", "사냥꾼"]),
+            ("나의 신념과 가치", ["성기사", "사제"]),
+            ("자연과 계절의 흐름", ["드루이드", "주술사"]),
+            ("끝까지 해내겠다는 집념", ["죽음의 기사", "흑마법사"]),
+            ("새로운 지식을 알아가는 즐거움", ["마법사", "사냥꾼"]),
         ],
     },
     {
-        "q": "게임이 끝났을 때 가장 뿌듯한 순간은?",
+        "q": "일이 잘 풀렸을 때 가장 뿌듯한 순간은?",
         "options": [
-            ("상대를 압도했을 때", ["전사", "악마사냥꾼"]),
-            ("교묘한 한 수가 통했을 때", ["도적", "마법사"]),
-            ("동료를 살려냈을 때", ["사제", "드루이드"]),
-            ("끝까지 버텨 이겼을 때", ["죽음의 기사", "성기사"]),
+            ("모두를 압도하는 결과를 냈을 때", ["전사", "악마사냥꾼"]),
+            ("아무도 모르게 준비한 일이 통했을 때", ["도적", "마법사"]),
+            ("누군가를 살리거나 도움이 됐을 때", ["사제", "드루이드"]),
+            ("어려움을 버텨 끝까지 이겼을 때", ["죽음의 기사", "성기사"]),
         ],
     },
 ]
@@ -106,6 +106,8 @@ SYSTEM_PROMPT = """
 - 직업의 성향과 플레이 스타일 위주로만 설명해.
 - 결과가 맞지 않는다고 느낄 수도 있으니, 2위 직업도 짧게 언급하고 선택은 사용자에게 맡겨.
 """
+
+TOTAL = len(QUESTIONS)
 
 
 def ask_groq(api_key: str, model: str, user_content: str) -> str:
@@ -133,14 +135,28 @@ def compute_ranking(selected_indexes: list[int]) -> list[tuple[str, int]]:
     return sorted(scores.items(), key=lambda item: (-item[1], order.index(item[0])))
 
 
-# 4. 사이드바: API 키와 모델 (AI 설명을 받을 때만 필요)
+def reset_test() -> None:
+    """테스트를 처음 상태로 되돌린다."""
+    st.session_state.step = 0
+    st.session_state.answers = [None] * TOTAL
+    st.session_state.pop("ranking", None)
+    st.session_state.pop("ai_explanation", None)
+    for i in range(TOTAL):
+        st.session_state.pop(f"ans_{i}", None)
+
+
+# 4. 세션 상태 초기화
+if "step" not in st.session_state:
+    reset_test()
+
+# 5. 사이드바: API 키와 모델 (AI 설명을 받을 때만 필요)
 with st.sidebar:
     st.header("🔑 AI 설명 설정")
     st.caption("API 키가 없어도 테스트 결과는 볼 수 있습니다. AI 설명을 받으려면 키를 입력하세요.")
     groq_api_key = st.text_input("Groq API Key", type="password")
     selected_model = st.selectbox("사용할 AI 모델", MODEL_OPTIONS, index=0)
 
-# 5. 상단 제목
+# 6. 상단 제목
 if os.path.exists(LOGO_PATH):
     logo_col, title_col = st.columns([1, 8], vertical_alignment="center")
     with logo_col:
@@ -150,39 +166,59 @@ if os.path.exists(LOGO_PATH):
 else:
     st.title("🧪 직업 성향 테스트")
 
-st.caption("여섯 가지 질문에 답하면 나와 잘 맞는 하스스톤 직업을 찾아 드립니다.")
+step = st.session_state.step
 
-# 6. 성향 질문 폼
-with st.form("personality_test"):
-    for i, question in enumerate(QUESTIONS):
-        st.radio(
-            f"{i + 1}. {question['q']}",
-            [label for label, _ in question["options"]],
-            key=f"answer_{i}",
-        )
-    submitted = st.form_submit_button("결과 보기", type="primary", use_container_width=True)
+# 7. 질문 페이지 (한 페이지에 질문 하나)
+if step < TOTAL:
+    question = QUESTIONS[step]
+    labels = [label for label, _ in question["options"]]
 
-if submitted:
-    selected = []
-    for i, question in enumerate(QUESTIONS):
-        label = st.session_state[f"answer_{i}"]
-        labels = [opt_label for opt_label, _ in question["options"]]
-        selected.append(labels.index(label))
-    st.session_state["ranking"] = compute_ranking(selected)
-    st.session_state.pop("ai_explanation", None)
+    st.progress(step / TOTAL, text=f"{step + 1} / {TOTAL}")
+    st.subheader(question["q"])
 
-# 7. 결과 표시
-if "ranking" in st.session_state:
+    saved = st.session_state.answers[step]
+    st.radio(
+        "답을 골라 주세요",
+        labels,
+        index=labels.index(saved) if saved is not None else None,
+        key=f"ans_{step}",
+        label_visibility="collapsed",
+    )
+
+    col_prev, col_next = st.columns(2)
+    with col_prev:
+        if step > 0 and st.button("← 이전", use_container_width=True):
+            st.session_state.step = step - 1
+            st.rerun()
+    with col_next:
+        is_last = step == TOTAL - 1
+        button_label = "결과 보기 →" if is_last else "다음 →"
+        if st.button(button_label, type="primary", use_container_width=True):
+            chosen = st.session_state.get(f"ans_{step}")
+            if chosen is None:
+                st.warning("답을 먼저 골라 주세요.")
+            else:
+                st.session_state.answers[step] = labels.index(chosen)
+                if is_last:
+                    st.session_state.ranking = compute_ranking(st.session_state.answers)
+                    st.session_state.pop("ai_explanation", None)
+                    st.session_state.step = TOTAL
+                else:
+                    st.session_state.step = step + 1
+                st.rerun()
+
+# 8. 결과 페이지
+else:
     ranking = st.session_state["ranking"]
     top_name, _ = ranking[0]
 
-    st.markdown("---")
+    st.progress(1.0, text="테스트 완료")
     with st.container(border=True):
         st.subheader(f"🏆 나와 가장 잘 맞는 직업: {top_name}")
         st.write(CLASS_INFO[top_name])
 
         st.markdown("**다른 직업 순위**")
-        for rank, (name, score) in enumerate(ranking[1:3], start=2):
+        for rank, (name, _) in enumerate(ranking[1:3], start=2):
             st.write(f"{rank}위. {name}  ({CLASS_INFO[name]})")
 
     if groq_api_key:
@@ -205,3 +241,7 @@ if "ranking" in st.session_state:
                 st.markdown(st.session_state["ai_explanation"])
     else:
         st.info("사이드바에 Groq API Key를 입력하면 AI가 결과를 더 자세히 설명해 드립니다.")
+
+    if st.button("🔄 다시 테스트하기", use_container_width=True):
+        reset_test()
+        st.rerun()
