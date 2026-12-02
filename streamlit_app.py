@@ -3,8 +3,10 @@ import os
 import streamlit as st
 from groq import Groq
 
-# AI 답변 아바타 이미지 (앱 파일 기준 assets/avatar.png)
-AVATAR_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "avatar.png")
+# 이미지 경로 (앱 파일 기준 assets 폴더)
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+AVATAR_PATH = os.path.join(ASSETS_DIR, "avatar.png")
+LOGO_PATH = os.path.join(ASSETS_DIR, "logo.png")
 
 # 1. 페이지 기본 설정
 st.set_page_config(
@@ -136,7 +138,14 @@ with st.sidebar:
         st.rerun()
 
 # 5. 시작 화면: 대화가 없을 때만 버튼 표시
-st.title("🃏 하스스톤 덱메이킹 어시스턴트")
+if os.path.exists(LOGO_PATH):
+    logo_col, title_col = st.columns([1, 8], vertical_alignment="center")
+    with logo_col:
+        st.image(LOGO_PATH, width=64)
+    with title_col:
+        st.title("하스스톤 덱메이킹 어시스턴트")
+else:
+    st.title("🃏 하스스톤 덱메이킹 어시스턴트")
 
 if not st.session_state.messages:
     st.markdown("## 무엇을 도와드릴까요?")
