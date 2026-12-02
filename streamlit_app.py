@@ -150,13 +150,14 @@ CURSOR_GLOW_JS = """
     const style = doc.createElement("style");
     style.textContent =
       "@keyframes blob-a{" +
-      "0%{transform:translate(0,0) rotate(0deg) scale(1,1);border-radius:45% 55% 60% 40%/55% 45% 55% 45%}" +
-      "50%{transform:translate(14px,-10px) rotate(70deg) scale(1.18,0.88);border-radius:60% 40% 45% 55%/40% 60% 40% 60%}" +
-      "100%{transform:translate(-12px,8px) rotate(140deg) scale(0.94,1.12);border-radius:50% 50% 40% 60%/60% 40% 55% 45%}}" +
+      "0%{transform:translate(0,0) rotate(0deg) scale(1,1);border-radius:30% 70% 70% 30%/30% 30% 70% 70%}" +
+      "35%{transform:translate(22px,-14px) rotate(110deg) scale(1.35,0.7);border-radius:70% 30% 30% 70%/60% 40% 60% 40%}" +
+      "70%{transform:translate(-18px,12px) rotate(220deg) scale(0.8,1.3);border-radius:40% 60% 45% 55%/70% 30% 70% 30%}" +
+      "100%{transform:translate(0,0) rotate(360deg) scale(1,1);border-radius:30% 70% 70% 30%/30% 30% 70% 70%}}" +
       "@keyframes blob-b{" +
-      "0%{transform:translate(0,0) rotate(0deg) scale(0.9,1.1);border-radius:55% 45% 50% 50%/45% 55% 50% 50%}" +
-      "50%{transform:translate(-16px,12px) rotate(-80deg) scale(1.1,1.25);border-radius:40% 60% 55% 45%/60% 40% 60% 40%}" +
-      "100%{transform:translate(10px,-6px) rotate(-150deg) scale(1.22,0.92);border-radius:60% 40% 45% 55%/50% 60% 40% 50%}}";
+      "0%{transform:translate(0,0) rotate(0deg) scale(1.1,0.8);border-radius:60% 40% 30% 70%/60% 30% 70% 40%}" +
+      "40%{transform:translate(-24px,16px) rotate(-120deg) scale(0.75,1.35);border-radius:40% 60% 70% 30%/40% 60% 40% 60%}" +
+      "100%{transform:translate(12px,-10px) rotate(-240deg) scale(1.3,0.85);border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}";
     doc.head.appendChild(style);
 
     const glow = doc.createElement("div");
@@ -180,8 +181,8 @@ CURSOR_GLOW_JS = """
       glow.appendChild(wrap);
       return wrap;
     };
-    const wrapA = makeBlob("blob-a", 3.4, "rgba(255,200,110,0.40)", 0.18);
-    const wrapB = makeBlob("blob-b", 4.6, "rgba(255,160,70,0.28)", 0.35);
+    const wrapA = makeBlob("blob-a", 3.4, "rgba(255,200,110,0.30)", 0.18);
+    const wrapB = makeBlob("blob-b", 4.6, "rgba(255,160,70,0.20)", 0.35);
     doc.body.appendChild(glow);
 
     doc.addEventListener("mousemove", function (e) {
