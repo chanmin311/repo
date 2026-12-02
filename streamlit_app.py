@@ -1,4 +1,5 @@
 import os
+from urllib.parse import quote
 
 import streamlit as st
 from groq import Groq
@@ -178,6 +179,13 @@ with st.sidebar:
         key="cards_text",
         placeholder="형식 예: 카드이름 (마나, 공격력/체력): 효과 문구\n카드를 하나씩 줄 바꿔서 붙여 넣으세요.",
     )
+
+    card_names = st.text_input("검색할 카드 이름 (쉼표로 구분)", placeholder="예: 화염구, 얼음 화살")
+    if card_names.strip():
+        st.caption("아래 링크에서 카드 정보를 복사해 위 카드 칸에 붙여 넣으세요.")
+        for name in [n.strip() for n in card_names.split(",") if n.strip()]:
+            query = quote(f"하스스톤 {name} 카드")
+            st.markdown(f"- [{name} 검색](https://www.google.com/search?q={query})")
 
     st.markdown("---")
     if st.button("🗑️ 대화 내용 초기화", use_container_width=True):
