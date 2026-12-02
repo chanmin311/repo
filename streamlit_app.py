@@ -32,10 +32,6 @@ QUICK_ACTIONS = {
         "투기장 카드 선택을 도와줘. 먼저 직업과 선택지 카드 3장을 물어봐 줘. "
         "내가 알려 주면 각 카드의 역할을 설명하고 하나를 추천해 줘."
     ),
-    "🧱 덱 구성 점검": (
-        "투기장에서 만든 덱을 점검해 줘. 먼저 덱 목록을 붙여 넣어 달라고 요청해 줘. "
-        "내가 붙여 넣으면 마나 곡선, 하수인·제거·드로우 비율, 빠진 역할을 분석해 줘."
-    ),
     "🧭 다음 픽 방향 추천": (
         "투기장 드래프트 중이야. 먼저 직업과 지금까지 고른 카드 목록을 물어봐 줘. "
         "내가 알려 주면 마나 곡선과 역할(하수인, 제거, 드로우, 피니셔)에서 빈 곳을 찾고, "
@@ -210,14 +206,15 @@ if not st.session_state.messages:
     st.markdown("## 무엇을 도와드릴까요?")
     st.caption("아래 버튼을 누르거나, 하단 입력창에 직업이나 카드 목록을 적어 주세요.")
 
-    labels = list(QUICK_ACTIONS.keys())
-    for row_start in range(0, len(labels), 2):
-        cols = st.columns(2)
-        for col, label in zip(cols, labels[row_start:row_start + 2]):
-            with col:
-                if st.button(label, use_container_width=True, key=f"quick_{label}"):
-                    handle_user_message(QUICK_ACTIONS[label], groq_api_key, selected_model)
-                    st.rerun()
+# 버튼은 대화 중에도 항상 표시
+labels = list(QUICK_ACTIONS.keys())
+for row_start in range(0, len(labels), 2):
+    cols = st.columns(2)
+    for col, label in zip(cols, labels[row_start:row_start + 2]):
+        with col:
+            if st.button(label, use_container_width=True, key=f"quick_{label}"):
+                handle_user_message(QUICK_ACTIONS[label], groq_api_key, selected_model)
+                st.rerun()
 
 # 7. 대화 기록 출력
 for msg in st.session_state.messages:
