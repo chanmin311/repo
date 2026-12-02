@@ -171,9 +171,9 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.subheader("📇 카드 정보")
+    st.subheader("📇 카드풀 / 카드 정보")
     st.text_area(
-        "답변에 쓸 카드 정보를 붙여 넣으세요 (카드 이름, 마나, 공격력/체력, 효과)",
+        "하스아레나 등에서 복사한 카드풀을 붙여 넣으세요 (카드 이름, 마나, 공격력/체력, 효과)",
         height=180,
         key="cards_text",
         placeholder="형식 예: 카드이름 (마나, 공격력/체력): 효과 문구\n카드를 하나씩 줄 바꿔서 붙여 넣으세요.",
