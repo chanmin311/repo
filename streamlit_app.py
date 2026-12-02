@@ -10,6 +10,74 @@ st.set_page_config(
     layout="centered",
 )
 
+# 선술집 테마: 어두운 목재, 따뜻한 촛불 빛, 황동 테두리
+TAVERN_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap');
+
+html, body, [class*="css"] { font-family: 'Noto Serif KR', Georgia, serif; }
+
+/* 배경: 따뜻한 촛불 빛 + 나무 결 + 어두운 원목 */
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,170,70,0.30) 0%, rgba(255,130,40,0.08) 45%, transparent 75%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 2px, transparent 2px, transparent 96px),
+    repeating-linear-gradient(0deg, rgba(255,220,160,0.03) 0px, rgba(255,220,160,0.03) 1px, transparent 1px, transparent 6px),
+    linear-gradient(180deg, #3d2615 0%, #24140a 100%);
+}
+[data-testid="stHeader"] { background: transparent; }
+
+/* 사이드바: 어두운 목재 판넬 */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #2e1b0e 0%, #1c0f07 100%);
+  border-right: 2px solid #8a5a2b;
+}
+
+/* 제목과 본문 글자: 양피지 톤 */
+h1, h2, h3 { color: #f4d9a6 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.7); }
+p, label, li, .stMarkdown, .stCaption, [data-testid="stCaptionContainer"] { color: #f1e2c6; }
+
+/* 카드: 나무 판자 질감 */
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 1px, transparent 1px, transparent 28px),
+    linear-gradient(180deg, #4d3019 0%, #35200f 100%);
+  border: 2px solid #b07a3a !important;
+  border-radius: 6px;
+  box-shadow: inset 0 0 28px rgba(0,0,0,0.55), 0 6px 14px rgba(0,0,0,0.55);
+}
+
+/* 버튼: 황동 테두리 + 촛불 광택 */
+button[kind="secondary"], button[kind="primary"] {
+  background: linear-gradient(180deg, #8a5524 0%, #4e2e12 100%) !important;
+  border: 2px solid #d9a441 !important;
+  color: #ffe2a8 !important;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(255,170,60,0.30);
+}
+button[kind="secondary"]:hover, button[kind="primary"]:hover {
+  box-shadow: 0 0 16px rgba(255,190,90,0.65) !important;
+  color: #fff3d0 !important;
+}
+
+/* 진행 막대: 촛불색 */
+[data-testid="stProgress"] > div > div > div > div {
+  background: linear-gradient(90deg, #ffb347 0%, #ff8c1a 100%) !important;
+}
+
+/* 입력창: 어두운 나무 */
+input, textarea {
+  background: #2a1a0c !important;
+  color: #f6e3bd !important;
+  border: 1px solid #8a5a2b !important;
+}
+
+/* 라디오 선택지 */
+[data-testid="stRadio"] label p { color: #f6e3bd !important; font-size: 1.02rem; }
+</style>
+"""
+st.markdown(TAVERN_CSS, unsafe_allow_html=True)
+
 # 이미지 경로 (앱 파일 기준 assets 폴더)
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 LOGO_PATH = os.path.join(ASSETS_DIR, "logo.png")
