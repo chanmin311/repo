@@ -1,6 +1,7 @@
 import os
 
 import streamlit as st
+import streamlit.components.v1 as components
 from groq import Groq
 
 # 1. 페이지 기본 설정
@@ -135,6 +136,40 @@ button[kind="secondary"]:active, button[kind="primary"]:active {
 </style>
 """
 st.markdown(TAVERN_CSS, unsafe_allow_html=True)
+
+# 마우스 포인터를 따라 밝아지는 촛불 빛 (움직임 줄이기 설정이면 건너뜀)
+CURSOR_GLOW_JS = """
+<script>
+(function () {
+  try {
+    const doc = window.parent.document;
+    const reduce = window.parent.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || doc.getElementById("cursor-glow")) return;
+
+    const glow = doc.createElement("div");
+    glow.id = "cursor-glow";
+    glow.style.cssText =
+      "position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;" +
+      "background:radial-gradient(circle 280px at var(--mx,50%) var(--my,30%)," +
+      " rgba(255,190,100,0.20), transparent 70%);" +
+      "mix-blend-mode:screen;transition:opacity 0.4s ease;";
+    doc.body.appendChild(glow);
+
+    doc.addEventListener("mousemove", function (e) {
+      glow.style.setProperty("--mx", e.clientX + "px");
+      glow.style.setProperty("--my", e.clientY + "px");
+      glow.style.opacity = "1";
+    });
+    doc.documentElement.addEventListener("mouseleave", function () {
+      glow.style.opacity = "0";
+    });
+  } catch (err) {
+    // 부모 페이지 접근이 막힌 환경에서는 효과만 건너뜀
+  }
+})();
+</script>
+"""
+components.html(CURSOR_GLOW_JS, height=0)
 
 # 이미지 경로 (앱 파일 기준 assets 폴더)
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
