@@ -93,7 +93,15 @@ SYSTEM_PROMPT = """
 def get_reply(api_key: str, model: str) -> str:
     """지금까지의 대화 기록 전체를 Groq에 보내고 답변을 받아온다."""
     client = Groq(api_key=api_key)
-    api_messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    stats = st.session_state.get("stats_text", "").strip()
+    system_content = SYSTEM_PROMPT
+    if stats:
+        system_content += (
+            "\n\n[사용자가 제공한 참고 통계]\n"
+            "아래 자료를 우선 근거로 사용하고, 자료에 없는 수치는 추측하지 마.\n"
+            f"{stats}"
+        )
+    api_messages = [{"role": "system", "content": system_content}]
     for m in st.session_state.messages:
         api_messages.append({"role": m["role"], "content": m["content"]})
 
@@ -131,6 +139,15 @@ with st.sidebar:
     st.header("🔑 기본 설정")
     groq_api_key = st.text_input("Groq API Key", type="password")
     selected_model = st.selectbox("사용할 AI 모델", MODEL_OPTIONS, index=0)
+
+    st.markdown("---")
+    st.subheader("📈 참고 통계")
+    st.text_area(
+        "HSReplay 등에서 복사한 통계를 붙여 넣으세요",
+        height=180,
+        key="stats_text",
+        placeholder="예:\n[정규] 직업별 승률\n- 드루이드: 52.1%\n- 도적: 49.8%\n...",
+    )
 
     st.markdown("---")
     if st.button("🗑️ 대화 내용 초기화", use_container_width=True):
