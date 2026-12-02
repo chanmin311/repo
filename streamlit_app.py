@@ -90,7 +90,9 @@ SYSTEM_PROMPT = """
 3. 투기장에서 선택할 수 있는 대체 카드 1~3장을 장단점과 함께 추천한다.
 
 [주의 사항]
-- 카드의 정확한 수치(공격력, 체력, 마나 코스트, 효과 문구)는 확실하지 않으면 추측하지 말고 "확인이 필요하다"고 말해.
+- 카드의 마나 코스트, 공격력, 체력, 효과 문구는 기억에서 말하지 마. 사용자가 [카드 정보]나 [참고 통계]로 제공한 내용만 사용해.
+- 제공된 자료에 없는 카드의 수치나 효과는 "카드 정보 확인이 필요하다"고 말하고, 사용자에게 카드 텍스트를 붙여 넣어 달라고 요청해.
+- 자료 없이 카드 역할을 말할 때는 "일반적으로 이런 역할"이라고 범위를 좁혀서 말하고, 수치는 빼.
 - 최신 패치와 현재 메타 정보는 실시간으로 확인할 수 없으니, 확실하지 않으면 그 점을 먼저 밝혀.
 - 모르는 카드 이름이 나오면 모른다고 솔직히 말하고, 카드 이름을 다시 확인해 달라고 요청해.
 - 추천은 단정하지 말고, 플레이 스타일과 덱 콘셉트에 따라 달라질 수 있다고 덧붙여.
@@ -112,6 +114,14 @@ def get_reply(api_key: str, model: str) -> str:
             f"{stats}"
         )
 
+    cards = st.session_state.get("cards_text", "").strip()
+    if cards:
+        system_content += (
+            "\n\n[카드 정보]\n"
+            "아래 카드 정보를 기준으로만 카드 수치와 효과를 말해.\n"
+            f"{cards}"
+        )
+
     api_messages = [{"role": "system", "content": system_content}]
     for m in st.session_state.messages:
         api_messages.append({"role": m["role"], "content": m["content"]})
@@ -119,7 +129,7 @@ def get_reply(api_key: str, model: str) -> str:
     completion = client.chat.completions.create(
         model=model,
         messages=api_messages,
-        temperature=0.5,
+        temperature=0.2,
         max_tokens=2048,
     )
     return completion.choices[0].message.content.strip()
@@ -158,6 +168,15 @@ with st.sidebar:
         height=180,
         key="stats_text",
         placeholder="예:\n[투기장] 드루이드\n- 일반 카드: 낮잠 자는 사육사 (최고)\n...",
+    )
+
+    st.markdown("---")
+    st.subheader("📇 카드 정보")
+    st.text_area(
+        "답변에 쓸 카드 정보를 붙여 넣으세요 (카드 이름, 마나, 공격력/체력, 효과)",
+        height=180,
+        key="cards_text",
+        placeholder="형식 예: 카드이름 (마나, 공격력/체력): 효과 문구\n카드를 하나씩 줄 바꿔서 붙여 넣으세요.",
     )
 
     st.markdown("---")
