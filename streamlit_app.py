@@ -74,6 +74,64 @@ input, textarea {
 
 /* 라디오 선택지 */
 [data-testid="stRadio"] label p { color: #f6e3bd !important; font-size: 1.02rem; }
+
+/* ---- 모션 ---- */
+
+/* 촛불 빛이 흔들리는 효과 (클릭을 막지 않도록 투명 오버레이) */
+[data-testid="stAppViewContainer"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% -5%, rgba(255,160,60,0.22) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  animation: candle-flicker 3.2s ease-in-out infinite;
+  z-index: 0;
+}
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.85; }
+  20% { opacity: 1; }
+  45% { opacity: 0.7; }
+  70% { opacity: 0.95; }
+}
+
+/* 카드와 질문이 아래에서 부드럽게 올라오기 */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stSubheader"] {
+  animation: rise-in 0.55s ease-out both;
+}
+
+/* 버튼: 마우스를 올리면 살짝 떠오르기 */
+button[kind="secondary"], button[kind="primary"] {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+button[kind="secondary"]:hover, button[kind="primary"]:hover {
+  transform: translateY(-2px);
+}
+button[kind="secondary"]:active, button[kind="primary"]:active {
+  transform: translateY(0);
+}
+
+/* 진행 막대가 부드럽게 채워지기 */
+[data-testid="stProgress"] > div > div > div > div {
+  transition: width 0.5s ease;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자는 모션 없이 보기 */
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stAppViewContainer"]::before,
+  [data-testid="stVerticalBlockBorderWrapper"],
+  [data-testid="stSubheader"] {
+    animation: none !important;
+  }
+  button[kind="secondary"], button[kind="primary"] {
+    transition: none !important;
+  }
+}
 </style>
 """
 st.markdown(TAVERN_CSS, unsafe_allow_html=True)
