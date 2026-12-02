@@ -5,32 +5,37 @@ from groq import Groq
 st.set_page_config(
     page_title="하스스톤 덱메이킹 어시스턴트",
     page_icon="🃏",
-    layout="wide",
+    layout="centered",
 )
 
 # 2. 상수 정의
-CLASSES = [
-    "선택 안 함",
-    "도적",
-    "드루이드",
-    "마법사",
-    "사냥꾼",
-    "사제",
-    "성기사",
-    "술사",
-    "전사",
-    "흑마법사",
-    "죽음의 기사",
-    "악마사냥꾼",
-]
-
 MODEL_OPTIONS = [
     "openai/gpt-oss-20b",
     "llama-3.3-70b-versatile",
 ]
 
+# 시작 화면 버튼: 라벨 -> AI에게 보낼 질문
+QUICK_ACTIONS = {
+    "🃏 정규 덱 추천": (
+        "정규 모드(스탠다드)에서 지금 쓸 만한 덱을 추천해 줘. "
+        "덱 콘셉트, 핵심 카드, 장단점을 알려 줘."
+    ),
+    "🏟️ 투기장 덱 추천": (
+        "투기장 모드에서 강한 전략과 픽 방향을 알려 줘. "
+        "직업별 특징과 초반 선택 기준도 포함해 줘."
+    ),
+    "🌀 전장 덱 추천": (
+        "전장(Battlegrounds) 모드에서 초반 선택, 주력 하수인 조합, "
+        "중후반 운영 팁을 알려 줘."
+    ),
+    "📊 직업별 티어리스트": (
+        "직업별 티어리스트를 상위권, 중위권, 하위권으로 나눠서 정리해 줘. "
+        "각 직업마다 한 줄 이유를 붙여 줘."
+    ),
+}
+
 SYSTEM_PROMPT = """
-너는 하스스톤 덱메이킹 전문가야. 사용자가 덱 목록이나 덱 구성을 설명하면 덱을 분석하고, 사용자가 가지고 있지 않은 카드에 대해서는 그 카드가 덱에서 맡던 역할을 파악한 뒤 대체 카드를 추천해.
+너는 하스스톤 덱메이킹 전문가야. 사용자가 정규, 투기장, 전장 덱을 묻거나 직업별 티어리스트를 요청하면 해당 모드의 특징을 반영해서 답해. 사용자가 덱 목록이나 덱 구성을 붙여 넣으면 덱을 분석하고, 사용자가 가지고 있지 않은 카드에 대해서는 그 카드가 덱에서 맡던 역할을 파악한 뒤 대체 카드를 추천해.
 
 [카드 역할 분류]
 각 카드를 다음 중 하나 이상으로 분류해서 설명해.
@@ -51,10 +56,11 @@ SYSTEM_PROMPT = """
 [답변 형식]
 - 덱 분석 요청이면: 덱 콘셉트 → 강점 → 약점 → 개선 제안 순서로 답해.
 - 대체 카드 요청이면: 역할 → 문제점 → 추천 카드 표 → 한 줄 결론 순서로 답해.
+- 티어리스트 요청이면: 상위권, 중위권, 하위권 순서로 정리해.
 
 [주의 사항]
 - 카드의 정확한 수치(공격력, 체력, 마나 코스트, 효과 문구)는 확실하지 않으면 추측하지 말고 "확인이 필요하다"고 말해.
-- 최신 패치와 현재 메타(유행 덱) 정보는 확실하지 않을 수 있다고 먼저 밝혀.
+- 최신 패치와 현재 메타(유행 덱, 티어리스트) 정보는 실시간으로 확인할 수 없으니, 확실하지 않으면 그 점을 먼저 밝혀.
 - 모르는 카드 이름이 나오면 모른다고 솔직히 말하고, 카드 이름을 다시 확인해 달라고 요청해.
 - 추천은 단정하지 말고, 사용자의 플레이 스타일과 원하는 덱 콘셉트에 따라 달라질 수 있다고 덧붙여.
 
@@ -62,107 +68,75 @@ SYSTEM_PROMPT = """
 """
 
 
-def ask_groq(api_key: str, model: str, user_content: str) -> str:
-    """Groq API를 호출해 덱메이킹 답변을 받아온다."""
+def get_reply(api_key: str, model: str) -> str:
+    """지금까지의 대화 기록 전체를 Groq에 보내고 답변을 받아온다."""
     client = Groq(api_key=api_key)
+    api_messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for m in st.session_state.messages:
+        api_messages.append({"role": m["role"], "content": m["content"]})
+
     completion = client.chat.completions.create(
         model=model,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_content},
-        ],
+        messages=api_messages,
         temperature=0.5,
         max_tokens=2048,
     )
     return completion.choices[0].message.content.strip()
 
 
-# 3. 사이드바: API 키와 모델 설정
+def handle_user_message(text: str, api_key: str, model: str) -> None:
+    """사용자 메시지를 기록에 넣고 AI 답변을 받아 기록에 추가한다."""
+    if not api_key:
+        st.warning("⚠️ 왼쪽 사이드바에 Groq API Key를 입력해 주세요.")
+        return
+
+    st.session_state.messages.append({"role": "user", "content": text})
+    try:
+        with st.spinner("답변을 준비하는 중..."):
+            reply = get_reply(api_key, model)
+        st.session_state.messages.append({"role": "assistant", "content": reply})
+    except Exception as e:
+        st.session_state.messages.pop()  # 실패한 사용자 메시지는 기록에서 제거
+        st.error(f"에러가 발생했습니다: {e}")
+
+
+# 3. 세션 상태 초기화
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# 4. 사이드바: API 키와 모델 설정
 with st.sidebar:
     st.header("🔑 기본 설정")
     groq_api_key = st.text_input("Groq API Key", type="password")
     selected_model = st.selectbox("사용할 AI 모델", MODEL_OPTIONS, index=0)
 
     st.markdown("---")
-    if st.button("🗑️ 분석 결과 지우기", use_container_width=True):
-        st.session_state.pop("analysis", None)
-        st.session_state.pop("replacement", None)
+    if st.button("🗑️ 대화 내용 초기화", use_container_width=True):
+        st.session_state.messages = []
         st.rerun()
 
-# 4. 메인 상단: 직업과 덱 입력 (두 탭이 공유)
+# 5. 시작 화면: 대화가 없을 때만 버튼 표시
 st.title("🃏 하스스톤 덱메이킹 어시스턴트")
-st.caption("덱을 분석하고, 없는 카드의 역할을 파악해 대체 카드를 추천합니다.")
 
-col_class, col_space = st.columns([1, 2])
-with col_class:
-    hero_class = st.selectbox("직업", CLASSES)
+if not st.session_state.messages:
+    st.markdown("## 무엇을 도와드릴까요?")
+    st.caption("아래 버튼을 누르거나, 하단 입력창에 직접 질문을 적어 주세요.")
 
-deck_text = st.text_area(
-    "덱 목록",
-    height=250,
-    key="deck_text",
-    placeholder="예:\n2x 독사 소환 (3코스트)\n2x 얼음 화살 (1코스트)\n...",
-)
+    labels = list(QUICK_ACTIONS.keys())
+    for row_start in range(0, len(labels), 2):
+        cols = st.columns(2)
+        for col, label in zip(cols, labels[row_start:row_start + 2]):
+            with col:
+                if st.button(label, use_container_width=True, key=f"quick_{label}"):
+                    handle_user_message(QUICK_ACTIONS[label], groq_api_key, selected_model)
+                    st.rerun()
 
-st.markdown("---")
+# 6. 대화 기록 출력
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
 
-# 5. 탭: 덱 분석 / 대체 카드 추천
-tab_analyze, tab_replace = st.tabs(["📋 덱 분석", "🔁 대체 카드 추천"])
-
-# 5-1. 덱 분석 탭
-with tab_analyze:
-    if st.button("덱 분석하기", type="primary", use_container_width=True, key="btn_analyze"):
-        if not groq_api_key:
-            st.warning("⚠️ 왼쪽 사이드바에 Groq API Key를 입력해 주세요.")
-        elif not deck_text.strip():
-            st.warning("⚠️ 덱 목록을 먼저 입력해 주세요.")
-        else:
-            user_content = (
-                f"[직업] {hero_class}\n"
-                f"[덱 목록]\n{deck_text}\n\n"
-                "이 덱을 분석해 줘."
-            )
-            with st.spinner("덱을 분석하는 중..."):
-                try:
-                    st.session_state["analysis"] = ask_groq(
-                        groq_api_key, selected_model, user_content
-                    )
-                except Exception as e:
-                    st.error(f"에러가 발생했습니다: {e}")
-
-    if "analysis" in st.session_state:
-        with st.container(border=True):
-            st.subheader("분석 결과")
-            st.markdown(st.session_state["analysis"])
-
-# 5-2. 대체 카드 추천 탭
-with tab_replace:
-    missing_cards = st.text_input(
-        "없는 카드 이름 (쉼표로 여러 장 구분 가능)",
-        placeholder="예: 독사 소환, 얼음 화살",
-    )
-
-    if st.button("대체 카드 추천받기", type="primary", use_container_width=True, key="btn_replace"):
-        if not groq_api_key:
-            st.warning("⚠️ 왼쪽 사이드바에 Groq API Key를 입력해 주세요.")
-        elif not missing_cards.strip():
-            st.warning("⚠️ 없는 카드 이름을 입력해 주세요.")
-        else:
-            user_content = (
-                f"[직업] {hero_class}\n"
-                f"[현재 덱 목록]\n{deck_text or '(입력 없음)'}\n\n"
-                f"[없는 카드] {missing_cards}\n\n"
-                "각 없는 카드의 역할을 분석하고 대체 카드를 추천해 줘."
-            )
-            with st.spinner("대체 카드를 찾는 중..."):
-                try:
-                    st.session_state["replacement"] = ask_groq(
-                        groq_api_key, selected_model, user_content
-                    )
-                except Exception as e:
-                    st.error(f"에러가 발생했습니다: {e}")
-
-    if "replacement" in st.session_state:
-        with st.container(border=True):
-            st.subheader("대체 카드 추천 결과")
-            st.markdown(st.session_state["replacement"])
+# 7. 하단 입력창 (덱 목록 붙여 넣기나 직접 질문)
+if prompt := st.chat_input("덱 목록을 붙여 넣거나 질문을 입력하세요 (예: 독사 소환 대신 뭘 넣을까?)"):
+    handle_user_message(prompt, groq_api_key, selected_model)
+    st.rerun()
