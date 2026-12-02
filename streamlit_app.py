@@ -173,15 +173,15 @@ CURSOR_GLOW_JS = """
         "transition:left " + lag + "s ease-out,top " + lag + "s ease-out;";
       const blob = doc.createElement("div");
       blob.style.cssText =
-        "position:absolute;left:-170px;top:-130px;width:340px;height:260px;" +
-        "background:radial-gradient(closest-side," + color + ",transparent 80%);" +
-        "filter:blur(14px);animation:" + anim + " " + dur + "s ease-in-out infinite alternate;";
+        "position:absolute;left:-210px;top:-160px;width:420px;height:320px;" +
+        "background:radial-gradient(closest-side," + color + ",transparent 85%);" +
+        "filter:blur(8px);animation:" + anim + " " + dur + "s ease-in-out infinite alternate;";
       wrap.appendChild(blob);
       glow.appendChild(wrap);
       return wrap;
     };
-    const wrapA = makeBlob("blob-a", 3.4, "rgba(255,190,100,0.26)", 0.18);
-    const wrapB = makeBlob("blob-b", 4.6, "rgba(255,150,60,0.18)", 0.35);
+    const wrapA = makeBlob("blob-a", 3.4, "rgba(255,200,110,0.55)", 0.18);
+    const wrapB = makeBlob("blob-b", 4.6, "rgba(255,160,70,0.40)", 0.35);
     doc.body.appendChild(glow);
 
     doc.addEventListener("mousemove", function (e) {
