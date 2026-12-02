@@ -34,60 +34,106 @@ CLASS_INFO = {
     "악마사냥꾼": "분노와 자유를 좋아하고, 빠르고 날렵하게 공격하는 성향입니다.",
 }
 
-# 3. 일상적인 질문 (선택지마다 어울리는 직업 목록)
+# 3. 데 아키타입(덱 성향) 설명
+ARCHETYPE_INFO = {
+    "어그로": "빠르게 몰아쳐서 상대가 준비할 틈을 주지 않는 스타일입니다.",
+    "컨트롤": "상대의 위협을 하나씩 지우고, 마지막에 우위를 잡는 스타일입니다.",
+    "미드레인지": "하수인을 적절히 교환하며 중반에 유리한 판을 만드는 균형형 스타일입니다.",
+    "콤보": "특정 카드 조합을 맞춰서 한 번에 터뜨리는 스타일입니다.",
+    "소환형": "하수인과 소환물을 계속 쌓아서 물량으로 밀어붙이는 스타일입니다.",
+    "드로우형": "필요한 카드를 계속 뽑아서 선택지를 넓히는 스타일입니다.",
+}
+
+# 4. 질문 10개 (선택지마다 어울리는 직업 목록과 아키타입 목록)
 QUESTIONS = [
     {
         "q": "주말에 주로 어떻게 시간을 보내나요?",
         "options": [
-            ("친구들과 몸을 쓰는 활동을 한다 (운동, 등산 등)", ["전사", "악마사냥꾼"]),
-            ("혼자 조용히 취미를 즐긴다 (그림, 독서 등)", ["마법사", "사냥꾼"]),
-            ("자연 속에서 산책하거나 캠핑을 간다", ["드루이드", "사냥꾼"]),
-            ("사람들을 챙기며 모임이나 봉사에 참여한다", ["사제", "성기사"]),
+            ("친구들과 몸을 쓰는 활동을 한다 (운동, 등산 등)", ["전사", "악마사냥꾼"], ["어그로"]),
+            ("혼자 조용히 취미를 즐긴다 (그림, 독서 등)", ["마법사", "사냥꾼"], ["컨트롤"]),
+            ("자연 속에서 산책하거나 캠핑을 간다", ["드루이드", "사냥꾼"], ["미드레인지"]),
+            ("사람들을 챙기며 모임이나 봉사에 참여한다", ["사제", "성기사"], ["미드레인지"]),
         ],
     },
     {
         "q": "친구가 곤란해하고 있다면 나는?",
         "options": [
-            ("앞에 나서서 바로 해결해 준다", ["성기사", "전사"]),
-            ("말없이 조용히 옆에서 도와준다", ["도적", "사제"]),
-            ("머리를 굴려 방법을 찾아 준다", ["마법사", "흑마법사"]),
-            ("분위기를 보고 같이 뭘 할지 정한다", ["드루이드", "주술사"]),
+            ("앞에 나서서 바로 해결해 준다", ["성기사", "전사"], ["어그로"]),
+            ("말없이 조용히 옆에서 도와준다", ["도적", "사제"], ["콤보"]),
+            ("머리를 굴려 방법을 찾아 준다", ["마법사", "흑마법사"], ["콤보"]),
+            ("분위기를 보고 같이 뭘 할지 정한다", ["드루이드", "주술사"], ["소환형"]),
         ],
     },
     {
         "q": "일을 할 때 선호하는 방식은?",
         "options": [
-            ("빠르게 여러 가지를 동시에 처리한다", ["악마사냥꾼", "전사"]),
-            ("차근차근 계획을 세워서 진행한다", ["마법사", "사제"]),
-            ("중요한 것만 골라서 정확하게 한다", ["사냥꾼", "도적"]),
-            ("그때그때 흐름을 보고 유연하게 바꾼다", ["드루이드", "주술사"]),
+            ("빠르게 여러 가지를 동시에 처리한다", ["악마사냥꾼", "전사"], ["어그로"]),
+            ("차근차근 계획을 세워서 진행한다", ["마법사", "사제"], ["컨트롤"]),
+            ("중요한 것만 골라서 정확하게 한다", ["사냥꾼", "도적"], ["드로우형"]),
+            ("그때그때 흐름을 보고 유연하게 바꾼다", ["드루이드", "주술사"], ["미드레인지"]),
         ],
     },
     {
         "q": "사람들과 어울릴 때 나는?",
         "options": [
-            ("분위기를 이끄는 편이다", ["성기사", "전사"]),
-            ("상대방을 잘 챙기는 편이다", ["사제", "드루이드"]),
-            ("혼자 있는 시간도 중요하게 생각한다", ["도적", "악마사냥꾼"]),
-            ("가까운 사람과 깊게 어울리는 편이다", ["죽음의 기사", "흑마법사"]),
+            ("분위기를 이끄는 편이다", ["성기사", "전사"], ["미드레인지"]),
+            ("상대방을 잘 챙기는 편이다", ["사제", "드루이드"], ["소환형"]),
+            ("혼자 있는 시간도 중요하게 생각한다", ["도적", "악마사냥꾼"], ["어그로"]),
+            ("가까운 사람과 깊게 어울리는 편이다", ["죽음의 기사", "흑마법사"], ["콤보"]),
         ],
     },
     {
         "q": "나를 움직이는 가장 큰 힘은 무엇인가요?",
         "options": [
-            ("나의 신념과 가치", ["성기사", "사제"]),
-            ("자연과 계절의 흐름", ["드루이드", "주술사"]),
-            ("끝까지 해내겠다는 집념", ["죽음의 기사", "흑마법사"]),
-            ("새로운 지식을 알아가는 즐거움", ["마법사", "사냥꾼"]),
+            ("나의 신념과 가치", ["성기사", "사제"], ["미드레인지"]),
+            ("자연과 계절의 흐름", ["드루이드", "주술사"], ["소환형"]),
+            ("끝까지 해내겠다는 집념", ["죽음의 기사", "흑마법사"], ["컨트롤"]),
+            ("새로운 지식을 알아가는 즐거움", ["마법사", "사냥꾼"], ["드로우형"]),
         ],
     },
     {
         "q": "일이 잘 풀렸을 때 가장 뿌듯한 순간은?",
         "options": [
-            ("모두를 압도하는 결과를 냈을 때", ["전사", "악마사냥꾼"]),
-            ("아무도 모르게 준비한 일이 통했을 때", ["도적", "마법사"]),
-            ("누군가를 살리거나 도움이 됐을 때", ["사제", "드루이드"]),
-            ("어려움을 버텨 끝까지 이겼을 때", ["죽음의 기사", "성기사"]),
+            ("모두를 압도하는 결과를 냈을 때", ["전사", "악마사냥꾼"], ["어그로"]),
+            ("아무도 모르게 준비한 일이 통했을 때", ["도적", "마법사"], ["콤보"]),
+            ("누군가를 살리거나 도움이 됐을 때", ["사제", "드루이드"], ["미드레인지"]),
+            ("어려움을 버텨 끝까지 이겼을 때", ["죽음의 기사", "성기사"], ["컨트롤"]),
+        ],
+    },
+    {
+        "q": "여행 갈 때 짐을 싸는 스타일은?",
+        "options": [
+            ("필요한 것만 최소로 챙긴다", ["도적", "악마사냥꾼"], ["어그로"]),
+            ("체크리스트를 보고 꼼꼼히 챙긴다", ["마법사", "사제"], ["컨트롤"]),
+            ("가방을 가득 채워서 간다", ["사냥꾼", "드루이드"], ["소환형"]),
+            ("가서 필요한 걸 그때그때 구한다", ["주술사", "사냥꾼"], ["드로우형"]),
+        ],
+    },
+    {
+        "q": "새로운 게임을 배울 때 나는?",
+        "options": [
+            ("바로 부딪혀 보면서 익힌다", ["전사", "악마사냥꾼"], ["어그로"]),
+            ("설명서부터 꼼꼼히 읽는다", ["마법사", "흑마법사"], ["콤보"]),
+            ("공략 영상을 보고 따라 해 본다", ["사냥꾼", "성기사"], ["미드레인지"]),
+            ("나만의 방식을 찾아 실험한다", ["드루이드", "주술사"], ["소환형"]),
+        ],
+    },
+    {
+        "q": "상대가 강한 적을 내놓으면 나는?",
+        "options": [
+            ("바로 맞받아쳐서 밀어낸다", ["악마사냥꾼", "전사"], ["어그로"]),
+            ("확실히 막을 방법을 기다린다", ["사제", "마법사"], ["컨트롤"]),
+            ("여러 명으로 한꺼번에 밀어붙인다", ["주술사", "드루이드"], ["소환형"]),
+            ("조합이 맞을 때 한 번에 끝낸다", ["도적", "흑마법사"], ["콤보"]),
+        ],
+    },
+    {
+        "q": "게임이 끝나고 어떤 순간이 가장 좋나요?",
+        "options": [
+            ("짧고 굵게 이겼을 때", ["악마사냥꾼", "도적"], ["어그로"]),
+            ("예상대로 계획이 딱 맞았을 때", ["마법사", "사제"], ["컨트롤"]),
+            ("여러 판을 거치며 꾸준히 올라갈 때", ["성기사", "드루이드"], ["미드레인지"]),
+            ("새로운 조합을 발견했을 때", ["흑마법사", "죽음의 기사"], ["콤보"]),
         ],
     },
 ]
@@ -96,14 +142,14 @@ SYSTEM_PROMPT = """
 [언어 규칙]
 - 반드시 한국어로만 답변해. 영어 문장으로 답하지 마.
 
-너는 하스스톤 직업 추천 상담가야. 사용자의 성향 테스트 결과를 받으면,
-1. 1위 직업이 어떤 성향인지 친근하게 설명하고
-2. 그 성향이 잘 맞는 이유를 두세 문장으로 말하고
+너는 하스스톤 직업 추천 상담가야. 사용자의 성향 테스트 결과(직업과 덱 아키타입)를 받으면,
+1. 1위 직업과 1위 아키타입이 어떤 성향인지 친근하게 설명하고
+2. 두 가지가 잘 맞는 이유를 두세 문장으로 말하고
 3. 처음 시작하는 사람을 위한 플레이 팁을 두세 가지 알려 줘.
 
 [주의 사항]
 - 카드 이름, 마나 코스트, 공격력, 체력 같은 구체적인 카드 수치는 말하지 마. 정확한 정보를 확인할 수 없기 때문이야.
-- 직업의 성향과 플레이 스타일 위주로만 설명해.
+- 직업과 플레이 스타일 위주로만 설명해.
 - 결과가 맞지 않는다고 느낄 수도 있으니, 2위 직업도 짧게 언급하고 선택은 사용자에게 맡겨.
 """
 
@@ -125,53 +171,61 @@ def ask_groq(api_key: str, model: str, user_content: str) -> str:
     return completion.choices[0].message.content.strip()
 
 
-def compute_ranking(selected_indexes: list[int]) -> list[tuple[str, int]]:
-    """선택한 답변을 기준으로 직업별 점수를 계산해 높은 순으로 돌려준다."""
-    scores = {name: 0 for name in CLASS_INFO}
+def compute_result(selected_indexes: list[int]):
+    """선택한 답변으로 직업 순위와 아키타입 순위를 계산한다."""
+    class_scores = {name: 0 for name in CLASS_INFO}
+    archetype_scores = {name: 0 for name in ARCHETYPE_INFO}
     for q_idx, opt_idx in enumerate(selected_indexes):
-        for class_name in QUESTIONS[q_idx]["options"][opt_idx][1]:
-            scores[class_name] += 1
-    order = list(CLASS_INFO.keys())
-    return sorted(scores.items(), key=lambda item: (-item[1], order.index(item[0])))
+        _, classes, archetypes = QUESTIONS[q_idx]["options"][opt_idx]
+        for name in classes:
+            class_scores[name] += 1
+        for name in archetypes:
+            archetype_scores[name] += 1
+
+    class_order = list(CLASS_INFO.keys())
+    archetype_order = list(ARCHETYPE_INFO.keys())
+    class_ranking = sorted(class_scores.items(), key=lambda x: (-x[1], class_order.index(x[0])))
+    archetype_ranking = sorted(archetype_scores.items(), key=lambda x: (-x[1], archetype_order.index(x[0])))
+    return class_ranking, archetype_ranking
 
 
 def reset_test() -> None:
     """테스트를 처음 상태로 되돌린다."""
     st.session_state.step = 0
     st.session_state.answers = [None] * TOTAL
-    st.session_state.pop("ranking", None)
+    st.session_state.pop("result", None)
     st.session_state.pop("ai_explanation", None)
     for i in range(TOTAL):
         st.session_state.pop(f"ans_{i}", None)
 
 
-# 4. 세션 상태 초기화
+# 5. 세션 상태 초기화
 if "step" not in st.session_state:
     reset_test()
 
-# 5. 사이드바: API 키와 모델 (AI 설명을 받을 때만 필요)
+# 6. 사이드바: API 키와 모델 (AI 설명을 받을 때만 필요)
 with st.sidebar:
     st.header("🔑 AI 설명 설정")
     st.caption("API 키가 없어도 테스트 결과는 볼 수 있습니다. AI 설명을 받으려면 키를 입력하세요.")
     groq_api_key = st.text_input("Groq API Key", type="password")
     selected_model = st.selectbox("사용할 AI 모델", MODEL_OPTIONS, index=0)
 
-# 6. 상단 제목
+# 7. 상단 제목
 if os.path.exists(LOGO_PATH):
     logo_col, title_col = st.columns([1, 8], vertical_alignment="center")
     with logo_col:
         st.image(LOGO_PATH, width=64)
     with title_col:
-        st.title("직업 성향 테스트")
+        st.title("하스스톤 직업 성향 테스트")
 else:
-    st.title("🧪 직업 성향 테스트")
+    st.title("🧪 하스스톤 직업 성향 테스트")
 
 step = st.session_state.step
 
-# 7. 질문 페이지 (한 페이지에 질문 하나)
+# 8. 질문 페이지 (한 페이지에 질문 하나)
 if step < TOTAL:
     question = QUESTIONS[step]
-    labels = [label for label, _ in question["options"]]
+    labels = [option[0] for option in question["options"]]
 
     st.progress(step / TOTAL, text=f"{step + 1} / {TOTAL}")
     st.subheader(question["q"])
@@ -200,31 +254,40 @@ if step < TOTAL:
             else:
                 st.session_state.answers[step] = labels.index(chosen)
                 if is_last:
-                    st.session_state.ranking = compute_ranking(st.session_state.answers)
+                    st.session_state.result = compute_result(st.session_state.answers)
                     st.session_state.pop("ai_explanation", None)
                     st.session_state.step = TOTAL
                 else:
                     st.session_state.step = step + 1
                 st.rerun()
 
-# 8. 결과 페이지
+# 9. 결과 페이지
 else:
-    ranking = st.session_state["ranking"]
-    top_name, _ = ranking[0]
+    class_ranking, archetype_ranking = st.session_state["result"]
+    top_class, _ = class_ranking[0]
+    top_archetype, _ = archetype_ranking[0]
 
     st.progress(1.0, text="테스트 완료")
     with st.container(border=True):
-        st.subheader(f"🏆 나와 가장 잘 맞는 직업: {top_name}")
-        st.write(CLASS_INFO[top_name])
-
+        st.subheader(f"🏆 추천 직업: {top_class}")
+        st.write(CLASS_INFO[top_class])
         st.markdown("**다른 직업 순위**")
-        for rank, (name, _) in enumerate(ranking[1:3], start=2):
+        for rank, (name, _) in enumerate(class_ranking[1:3], start=2):
             st.write(f"{rank}위. {name}  ({CLASS_INFO[name]})")
+
+    with st.container(border=True):
+        st.subheader(f"🃏 추천 데 아키타입: {top_archetype}")
+        st.write(ARCHETYPE_INFO[top_archetype])
+        st.markdown("**다른 아키타입 순위**")
+        for rank, (name, _) in enumerate(archetype_ranking[1:3], start=2):
+            st.write(f"{rank}위. {name}  ({ARCHETYPE_INFO[name]})")
 
     if groq_api_key:
         if st.button("🤖 AI에게 자세히 설명 받기", use_container_width=True):
             user_content = (
-                f"[성향 테스트 결과] 1위: {ranking[0][0]}, 2위: {ranking[1][0]}, 3위: {ranking[2][0]}.\n"
+                f"[성향 테스트 결과]\n"
+                f"직업 1위: {class_ranking[0][0]}, 2위: {class_ranking[1][0]}\n"
+                f"아키타입 1위: {archetype_ranking[0][0]}, 2위: {archetype_ranking[1][0]}\n"
                 "이 결과를 바탕으로 설명해 줘."
             )
             with st.spinner("AI가 결과를 정리하는 중..."):
