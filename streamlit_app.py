@@ -146,18 +146,49 @@ CURSOR_GLOW_JS = """
     const reduce = window.parent.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || doc.getElementById("cursor-glow")) return;
 
+    // 빛 덩어리가 원형이 아니라 모양이 계속 바뀌도록 키프레임을 추가
+    const style = doc.createElement("style");
+    style.textContent =
+      "@keyframes blob-a{" +
+      "0%{transform:translate(0,0) rotate(0deg) scale(1,1);border-radius:45% 55% 60% 40%/55% 45% 55% 45%}" +
+      "50%{transform:translate(14px,-10px) rotate(70deg) scale(1.18,0.88);border-radius:60% 40% 45% 55%/40% 60% 40% 60%}" +
+      "100%{transform:translate(-12px,8px) rotate(140deg) scale(0.94,1.12);border-radius:50% 50% 40% 60%/60% 40% 55% 45%}}" +
+      "@keyframes blob-b{" +
+      "0%{transform:translate(0,0) rotate(0deg) scale(0.9,1.1);border-radius:55% 45% 50% 50%/45% 55% 50% 50%}" +
+      "50%{transform:translate(-16px,12px) rotate(-80deg) scale(1.1,1.25);border-radius:40% 60% 55% 45%/60% 40% 60% 40%}" +
+      "100%{transform:translate(10px,-6px) rotate(-150deg) scale(1.22,0.92);border-radius:60% 40% 45% 55%/50% 60% 40% 50%}}";
+    doc.head.appendChild(style);
+
     const glow = doc.createElement("div");
     glow.id = "cursor-glow";
     glow.style.cssText =
       "position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;" +
-      "background:radial-gradient(circle 280px at var(--mx,50%) var(--my,30%)," +
-      " rgba(255,190,100,0.20), transparent 70%);" +
       "mix-blend-mode:screen;transition:opacity 0.4s ease;";
+
+    // 덩어리 하나: 바깥 래퍼가 포인터를 따라가고, 안쪽 덩어리가 제자리에서 일렁인다
+    const makeBlob = (anim, dur, color, lag) => {
+      const wrap = doc.createElement("div");
+      wrap.style.cssText =
+        "position:absolute;left:0;top:0;width:0;height:0;" +
+        "transition:left " + lag + "s ease-out,top " + lag + "s ease-out;";
+      const blob = doc.createElement("div");
+      blob.style.cssText =
+        "position:absolute;left:-170px;top:-130px;width:340px;height:260px;" +
+        "background:radial-gradient(closest-side," + color + ",transparent 80%);" +
+        "filter:blur(14px);animation:" + anim + " " + dur + "s ease-in-out infinite alternate;";
+      wrap.appendChild(blob);
+      glow.appendChild(wrap);
+      return wrap;
+    };
+    const wrapA = makeBlob("blob-a", 3.4, "rgba(255,190,100,0.26)", 0.18);
+    const wrapB = makeBlob("blob-b", 4.6, "rgba(255,150,60,0.18)", 0.35);
     doc.body.appendChild(glow);
 
     doc.addEventListener("mousemove", function (e) {
-      glow.style.setProperty("--mx", e.clientX + "px");
-      glow.style.setProperty("--my", e.clientY + "px");
+      [wrapA, wrapB].forEach(function (w) {
+        w.style.left = e.clientX + "px";
+        w.style.top = e.clientY + "px";
+      });
       glow.style.opacity = "1";
     });
     doc.documentElement.addEventListener("mouseleave", function () {
