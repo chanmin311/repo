@@ -200,7 +200,11 @@ def reset_test() -> None:
 
 
 # 5. 세션 상태 초기화
-if "step" not in st.session_state:
+if (
+    "step" not in st.session_state
+    or len(st.session_state.get("answers", [])) != TOTAL
+    or not 0 <= st.session_state.step <= TOTAL
+):
     reset_test()
 
 # 6. 사이드바: API 키와 모델 (AI 설명을 받을 때만 필요)
