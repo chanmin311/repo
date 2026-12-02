@@ -1,5 +1,10 @@
+import os
+
 import streamlit as st
 from groq import Groq
+
+# AI 답변 아바타 이미지 (앱 파일 기준 assets/avatar.png)
+AVATAR_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "avatar.png")
 
 # 1. 페이지 기본 설정
 st.set_page_config(
@@ -148,7 +153,10 @@ if not st.session_state.messages:
 
 # 6. 대화 기록 출력
 for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
+    avatar = None
+    if msg["role"] == "assistant" and os.path.exists(AVATAR_PATH):
+        avatar = AVATAR_PATH
+    with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"])
 
 # 7. 하단 입력창 (덱 목록 붙여 넣기나 직접 질문)
