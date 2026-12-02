@@ -259,6 +259,7 @@ def compute_result(selected_indexes: list[int]):
 
 def reset_test() -> None:
     """테스트를 처음 상태로 되돌린다."""
+    st.session_state.started = False
     st.session_state.step = 0
     st.session_state.answers = [None] * TOTAL
     st.session_state.pop("result", None)
@@ -291,6 +292,19 @@ if os.path.exists(LOGO_PATH):
         st.title("하스스톤 직업 성향 테스트")
 else:
     st.title("🧪 하스스톤 직업 성향 테스트")
+
+# 시작 화면: 버튼을 눌러야 질문이 시작된다
+if not st.session_state.get("started", False):
+    with st.container(border=True):
+        st.subheader("주막에 들어온 모험가님, 환영합니다")
+        st.write(
+            "열 가지 질문에 답하면 나와 잘 맞는 하스스톤 직업과 덱 스타일을 찾아 드립니다. "
+            "정답은 없으니 떠오르는 대로 골라 주세요."
+        )
+    if st.button("🍺 시작하기", type="primary", use_container_width=True):
+        st.session_state.started = True
+        st.rerun()
+    st.stop()
 
 step = st.session_state.step
 
